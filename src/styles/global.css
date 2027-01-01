@@ -1,4 +1,309 @@
 @import "tailwindcss";
 
-/* Brand tokens, color palette, and typography will be configured in Phase 3/4
-   after the official Axiom Exim logo and brand assets are provided. */
+@theme {
+  /* Brand colors extracted directly from the unaltered Axiom Exim logo */
+  --color-brand-green: #004018;
+  --color-brand-green-dark: #002e11;
+  --color-brand-leaf: #005810;
+  --color-brand-gold: #c89028;
+  --color-brand-gold-dark: #a6741b;
+  --color-brand-amber: #f0b830;
+  --color-brand-blue: #0060a8;
+  --color-brand-crimson: #b80000;
+
+  /* Neutral architectural surfaces & ink */
+  --color-surface-white: #ffffff;
+  --color-surface-ivory: #f7f8f5;
+  --color-surface-sage: #eef3ee;
+  --color-surface-sage-deep: #e2ebe3;
+  --color-ink-primary: #122118;
+  --color-ink-secondary: #4a5c50;
+  --color-ink-muted: #647569;
+  --color-border-soft: #d8e0da;
+  --color-border-strong: #bac7bd;
+
+  /* Typography */
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface-white);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  html[lang="mr"] body {
+    line-height: 1.78;
+    font-feature-settings: "kern" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+  }
+
+  html[lang="mr"] h1,
+  html[lang="mr"] h2,
+  html[lang="mr"] h3,
+  html[lang="mr"] h4,
+  html[lang="mr"] h5,
+  html[lang="mr"] h6 {
+    letter-spacing: 0;
+    line-height: 1.38;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Shared architectural container */
+.site-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Eyebrow label with subtle hairline rule (no pills/dots) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-gold-dark);
+}
+
+html[lang="mr"] .eyebrow {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.875rem;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: 2px;
+  background-color: var(--color-brand-gold);
+  flex-shrink: 0;
+}
+
+.eyebrow-light {
+  color: var(--color-brand-amber);
+}
+
+.eyebrow-light::before {
+  background-color: var(--color-brand-amber);
+}
+
+/* Primary & secondary buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.625rem;
+  background-color: var(--color-brand-green);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 0.25rem;
+  border: 1px solid var(--color-brand-green);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-leaf);
+  border-color: var(--color-brand-leaf);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(0, 64, 24, 0.35);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.625rem;
+  background-color: var(--color-brand-gold);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 0.25rem;
+  border: 1px solid var(--color-brand-gold);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  background-color: var(--color-brand-gold-dark);
+  border-color: var(--color-brand-gold-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(166, 116, 27, 0.4);
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.625rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+  cursor: pointer;
+}
+
+.btn-outline-light:hover {
+  background-color: #ffffff;
+  color: var(--color-brand-green);
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.625rem;
+  background-color: transparent;
+  color: var(--color-brand-green);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 0.25rem;
+  border: 1px solid var(--color-brand-green);
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+  cursor: pointer;
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--color-brand-green);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Smooth restrained scroll reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn-primary,
+  .btn-gold,
+  .btn-outline-light,
+  .btn-outline-dark {
+    transition: none;
+  }
+}
+
+/* Subtle diagonal texture for typographic product image panels (no images invented) */
+.product-panel-surface {
+  background-color: var(--color-surface-sage);
+  background-image: radial-gradient(circle at 82% 18%, rgba(200, 144, 40, 0.11), transparent 52%),
+                    radial-gradient(circle at 12% 88%, rgba(0, 64, 24, 0.08), transparent 58%);
+}
+
+/* Form controls */
+.form-input {
+  width: 100%;
+  padding: 0.75rem 0.9375rem;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink-primary);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.form-input::placeholder {
+  color: #7c8c80;
+}
+
+.form-input:hover {
+  border-color: var(--color-brand-green);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-brand-green);
+  box-shadow: 0 0 0 3px rgba(0, 64, 24, 0.12);
+}
+
+.form-input[aria-invalid="true"] {
+  border-color: var(--color-brand-crimson);
+  box-shadow: 0 0 0 3px rgba(184, 0, 0, 0.08);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink-primary);
+}

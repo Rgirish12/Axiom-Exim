@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /testimonials
+Disallow: /mr/testimonials

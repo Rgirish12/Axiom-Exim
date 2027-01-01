@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../HeroSection.astro';
+import ProductCard from '../ProductCard.astro';
+import MarketsSection from '../MarketsSection.astro';
+import CtaBand from '../CtaBand.astro';
+import { getLocalizedPath, type Locale } from '../../i18n/utils';
+import { TRANSLATIONS } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = TRANSLATIONS[locale];
+const contactPath = getLocalizedPath('contact', locale);
+const productsPath = getLocalizedPath('products', locale);
+---
+
+<BaseLayout
+  locale={locale}
+  pageKey="home"
+  title={t.seo.home.title}
+  description={t.seo.home.description}
+>
+  <HeroSection locale={locale} />
+
+  <!-- Product Portfolio Highlights -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="site-container">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+        <div class="max-w-2xl">
+          <p class="eyebrow mb-4">{t.home.productsEyebrow}</p>
+          <h2 class="text-3xl lg:text-[2.375rem] font-bold text-[var(--color-brand-green)] mb-4">
+            {t.home.productsTitle}
+          </h2>
+          <p class="text-[1.0625rem] text-[var(--color-ink-secondary)]">
+            {t.home.productsSubtitle}
+          </p>
+        </div>
+        <a href={productsPath} class="btn-outline-dark shrink-0 self-start lg:self-end">
+          {t.common.viewAllProducts}
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        {t.products.map((product, index) => (
+          <ProductCard
+            product={product}
+            locale={locale}
+            ctaLabel={t.common.requestSpecsQuote}
+            index={index}
+          />
+        ))}
+
+        <!-- Companion card for "other agricultural and food products" (no invented names) -->
+        <article class="flex flex-col h-full bg-[var(--color-brand-green)] text-white rounded-md p-7 justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-brand-amber)] mb-4">
+              {locale === 'mr' ? 'अतिरिक्त सोर्सिंग' : 'Additional Sourcing'}
+            </p>
+            <h3 class="text-[1.375rem] font-bold text-white mb-3">
+              {t.common.otherProductsTitle}
+            </h3>
+            <p class="text-[0.9375rem] text-white/85 leading-relaxed">
+              {t.common.otherProductsDesc}
+            </p>
+          </div>
+          <div class="mt-8">
+            <a
+              href={`${contactPath}?product=other#enquiry-form`}
+              class="inline-flex items-center gap-2 font-[var(--font-display)] text-sm font-semibold text-[var(--color-brand-amber)] hover:text-white transition-colors"
+            >
+              <span>{t.common.otherProductsCta}</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Mandatory specification honesty note -->
+      <div class="mt-10 p-5 rounded-md bg-[var(--color-surface-sage)] border-l-4 border-[var(--color-brand-gold)] flex items-start gap-3.5 reveal">
+        <svg class="w-5 h-5 text-[var(--color-brand-green)] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4M12 8h.01" stroke-linecap="round" />
+        </svg>
+        <p class="text-sm text-[var(--color-ink-primary)] leading-relaxed">
+          <strong class="font-semibold text-[var(--color-brand-green)]">{t.common.disclaimerTitle}:</strong>{' '}
+          {t.common.disclaimerText}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="py-16 lg:py-24 bg-[var(--color-surface-ivory)] border-y border-[var(--color-border-soft)]">
+    <div class="site-container">
+      <div class="max-w-2xl mb-12 reveal">
+        <p class="eyebrow mb-4">{t.home.servicesEyebrow}</p>
+        <h2 class="text-3xl lg:text-[2.375rem] font-bold text-[var(--color-brand-green)] mb-4">
+          {t.home.servicesTitle}
+        </h2>
+        <p class="text-[1.0625rem] text-[var(--color-ink-secondary)]">
+          {t.home.servicesSubtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        {t.services.map((service, idx) => (
+          <div class="bg-white border border-[var(--color-border-soft)] rounded-md p-7 flex flex-col transition-all duration-200 hover:border-[var(--color-brand-green)]/40 hover:shadow-[0_10px_28px_-16px_rgba(0,64,24,0.2)]">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded bg-[var(--color-surface-sage)] text-[var(--color-brand-green)] flex items-center justify-center">
+                {idx === 0 && (
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22V12M12 12C12 7 7 4 3 4c0 5 3 8 9 8ZM12 12c0-5 5-8 9-8 0 5-3 8-9 8Z" />
+                  </svg>
+                )}
+                {idx === 1 && (
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                    <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+                  </svg>
+                )}
+                {idx === 2 && (
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 010 18M12 3a13.5 13.5 0 000 18" />
+                  </svg>
+                )}
+                {idx === 3 && (
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 17h18M5 17l2-7h10l2 7M12 3v7M8.5 6.5L12 10l3.5-3.5" />
+                  </svg>
+                )}
+                {idx === 4 && (
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                    <path d="M14 2v6h6M8 13h8M8 17h5" />
+                  </svg>
+                )}
+              </div>
+              <span class="font-[var(--font-display)] text-xs font-bold text-[var(--color-brand-gold-dark)] tabular-nums">
+                0{idx + 1}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--color-brand-green)] mb-2.5">
+              {service.title}
+            </h3>
+            <p class="text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+              {service.summary}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-28 reveal">
+          <p class="eyebrow mb-4">{t.home.whyEyebrow}</p>
+          <h2 class="text-3xl lg:text-[2.25rem] font-bold text-[var(--color-brand-green)] mb-4">
+            {t.home.whyTitle}
+          </h2>
+          <p class="text-[1rem] text-[var(--color-ink-secondary)] mb-7">
+            {t.home.whySubtitle}
+          </p>
+          <a href={getLocalizedPath('about', locale)} class="btn-outline-dark">
+            {t.common.learnMore}
+          </a>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 reveal">
+          {t.whyChooseUs.map((item, idx) => (
+            <div class="pt-5 border-t-2 border-[var(--color-brand-gold)]">
+              <span class="font-[var(--font-display)] text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-brand-gold-dark)] mb-2 block tabular-nums">
+                0{idx + 1}
+              </span>
+              <h3 class="text-lg font-bold text-[var(--color-brand-green)] mb-2">
+                {item.title}
+              </h3>
+              <p class="text-sm sm:text-[0.9375rem] text-[var(--color-ink-secondary)] leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Markets Served & Targeted -->
+  <MarketsSection locale={locale} />
+
+  <!-- Simple 3-step B2B Trade Process -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="site-container">
+      <div class="max-w-2xl mb-12 reveal">
+        <p class="eyebrow mb-4">{t.home.processEyebrow}</p>
+        <h2 class="text-3xl lg:text-[2.25rem] font-bold text-[var(--color-brand-green)]">
+          {t.home.processTitle}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+        {t.home.processSteps.map((step) => (
+          <div class="relative pt-6 border-t border-[var(--color-border-strong)]">
+            <span class="font-[var(--font-display)] text-3xl font-extrabold text-[var(--color-brand-gold)]/85 tabular-nums block mb-3">
+              {step.step}
+            </span>
+            <h3 class="text-lg font-bold text-[var(--color-brand-green)] mb-2">
+              {step.title}
+            </h3>
+            <p class="text-sm sm:text-[0.9375rem] text-[var(--color-ink-secondary)] leading-relaxed">
+              {step.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</BaseLayout>

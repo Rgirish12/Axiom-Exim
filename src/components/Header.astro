@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/brand/axiom-exim-logo.jpg';
+import { SITE } from '../data/site';
+import { getAlternateLocale, getLocalizedPath, type Locale, type PageKey } from '../i18n/utils';
+import { TRANSLATIONS } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+}
+
+const { locale, pageKey } = Astro.props;
+const t = TRANSLATIONS[locale];
+const altLocale = getAlternateLocale(locale);
+const altPath = getLocalizedPath(pageKey, altLocale);
+
+const navItems: { key: PageKey; label: string; href: string }[] = [
+  { key: 'home', label: t.nav.home, href: getLocalizedPath('home', locale) },
+  { key: 'about', label: t.nav.about, href: getLocalizedPath('about', locale) },
+  { key: 'products', label: t.nav.products, href: getLocalizedPath('products', locale) },
+  { key: 'contact', label: t.nav.contact, href: getLocalizedPath('contact', locale) },
+];
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 w-full bg-white border-b border-[var(--color-border-soft)] transition-shadow duration-200"
+>
+  <div class="site-container">
+    <div class="flex items-center justify-between gap-4 h-[76px] lg:h-[88px]">
+      <!-- Unaltered original Axiom Exim logo blended seamlessly on pure white -->
+      <a
+        href={getLocalizedPath('home', locale)}
+        class="flex items-center shrink-0 focus-visible:outline-offset-4"
+        aria-label={`${SITE.name} — ${t.nav.home}`}
+      >
+        <Image
+          src={logoImg}
+          alt="Axiom Exim — Import Export Global Trade"
+          width={280}
+          height={186}
+          class="h-[56px] lg:h-[72px] w-auto object-contain block"
+          loading="eager"
+          decoding="sync"
+        />
+      </a>
+
+      <!-- Desktop Navigation (Testimonials intentionally hidden until real feedback exists) -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-8">
+        {navItems.map((item) => {
+          const isActive = item.key === pageKey;
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class={`relative py-2 font-[var(--font-display)] text-[0.9375rem] font-semibold transition-colors duration-200 ${
+                isActive
+                  ? 'text-[var(--color-brand-green)]'
+                  : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-brand-green)]'
+              }`}
+            >
+              {item.label}
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  class="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[var(--color-brand-gold)]"
+                />
+              )}
+            </a>
+          );
+        })}
+      </nav>
+
+      <!-- Desktop Right Controls -->
+      <div class="hidden lg:flex items-center gap-4 shrink-0">
+        <a
+          href={altPath}
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--color-border-strong)] text-sm font-semibold text-[var(--color-ink-primary)] hover:border-[var(--color-brand-green)] hover:text-[var(--color-brand-green)] transition-colors duration-200"
+          aria-label={`Switch language to ${altLocale === 'mr' ? 'Marathi' : 'English'}`}
+          hreflang={altLocale}
+        >
+          <span class="opacity-65 text-xs uppercase tracking-wider">{locale === 'en' ? 'EN' : 'मराठी'}</span>
+          <span aria-hidden="true" class="text-[var(--color-border-strong)]">|</span>
+          <span>{t.switchLabel}</span>
+        </a>
+
+        <a
+          href={`${getLocalizedPath('contact', locale)}#enquiry-form`}
+          class="btn-primary !py-2.5 !px-5 !text-sm"
+        >
+          {t.nav.quoteCta}
+        </a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex lg:hidden items-center gap-2.5">
+        <a
+          href={altPath}
+          hreflang={altLocale}
+          class="px-2.5 py-1.5 rounded border border-[var(--color-border-strong)] text-xs font-semibold text-[var(--color-ink-primary)] hover:border-[var(--color-brand-green)]"
+        >
+          {t.switchLabel}
+        </a>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="inline-flex items-center justify-center w-10 h-10 rounded border border-[var(--color-border-soft)] text-[var(--color-brand-green)] hover:bg-[var(--color-surface-sage)] transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label={t.nav.openMenu}
+          data-open-label={t.nav.openMenu}
+          data-close-label={t.nav.closeMenu}
+        >
+          <svg id="icon-menu" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="lg:hidden hidden border-t border-[var(--color-border-soft)] bg-white"
+  >
+    <nav aria-label="Mobile navigation" class="site-container py-5 flex flex-col gap-1">
+      {navItems.map((item) => {
+        const isActive = item.key === pageKey;
+        return (
+          <a
+            href={item.href}
+            aria-current={isActive ? 'page' : undefined}
+            class={`py-3 px-3 rounded font-[var(--font-display)] text-base font-semibold transition-colors ${
+              isActive
+                ? 'bg-[var(--color-surface-sage)] text-[var(--color-brand-green)] border-l-2 border-[var(--color-brand-gold)]'
+                : 'text-[var(--color-ink-primary)] hover:bg-[var(--color-surface-ivory)]'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <div class="pt-4 mt-2 border-t border-[var(--color-border-soft)] flex flex-col gap-2.5">
+        <a
+          href={`${getLocalizedPath('contact', locale)}#enquiry-form`}
+          class="btn-primary w-full"
+        >
+          {t.nav.quoteCta}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const header = document.getElementById('site-header');
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+
+    if (header) {
+      const onScroll = () => {
+        if (window.scrollY > 12) {
+          header.classList.add('shadow-sm');
+        } else {
+          header.classList.remove('shadow-sm');
+        }
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    if (toggle && drawer && iconMenu && iconClose) {
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.setAttribute(
+          'aria-label',
+          !expanded ? toggle.dataset.closeLabel : toggle.dataset.openLabel
+        );
+        drawer.classList.toggle('hidden', expanded);
+        iconMenu.classList.toggle('hidden', !expanded);
+        iconClose.classList.toggle('hidden', expanded);
+      });
+    }
+  })();
+</script>

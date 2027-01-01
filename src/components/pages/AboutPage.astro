@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import { SITE } from '../../data/site';
+import { getLocalizedPath, type Locale } from '../../i18n/utils';
+import { TRANSLATIONS } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = TRANSLATIONS[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  pageKey="about"
+  title={t.seo.about.title}
+  description={t.seo.about.description}
+>
+  <!-- Editorial Page Header -->
+  <section class="bg-[var(--color-surface-ivory)] border-b border-[var(--color-border-soft)] py-16 lg:py-24">
+    <div class="site-container">
+      <div class="max-w-3xl">
+        <p class="eyebrow mb-4">{t.about.pageEyebrow}</p>
+        <h1
+          class={`text-4xl lg:text-[3rem] font-extrabold text-[var(--color-brand-green)] mb-6 ${
+            locale === 'en' ? 'font-[var(--font-serif)] italic font-semibold tracking-tight' : ''
+          }`}
+        >
+          {t.about.heading}
+        </h1>
+        <p class="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-brand-crimson)]">
+          {SITE.legalName} — {t.common.tagline}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client's Verbatim About Story -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 space-y-6 reveal">
+          {t.about.paragraphs.map((paragraph, i) => (
+            <p
+              class={`${
+                i === 0
+                  ? 'text-lg sm:text-[1.1875rem] font-medium text-[var(--color-ink-primary)]'
+                  : 'text-[1.03125rem] text-[var(--color-ink-secondary)]'
+              } leading-relaxed`}
+            >
+              {paragraph}
+            </p>
+          ))}
+
+          <div class="pt-4 border-t border-[var(--color-border-soft)]">
+            <p class="font-[var(--font-display)] text-lg font-bold text-[var(--color-brand-green)]">
+              {t.about.closingLine}
+            </p>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 reveal">
+          <div class="bg-[var(--color-surface-sage)] border border-[var(--color-border-soft)] rounded-md p-7 lg:p-8 space-y-5">
+            <p class="eyebrow">{t.about.originEyebrow}</p>
+            <h2 class="text-xl font-bold text-[var(--color-brand-green)]">
+              {t.about.originTitle}
+            </h2>
+            <p class="text-sm sm:text-[0.9375rem] text-[var(--color-ink-secondary)] leading-relaxed">
+              {t.about.originText}
+            </p>
+            <div class="pt-4 border-t border-[var(--color-border-strong)]/60 space-y-2 text-sm">
+              <div class="flex justify-between gap-4">
+                <span class="text-[var(--color-ink-muted)]">{t.common.phoneLabel}</span>
+                <a href={SITE.phoneHref} class="font-semibold text-[var(--color-brand-green)] hover:underline">
+                  {SITE.phoneDisplay}
+                </a>
+              </div>
+              <div class="flex justify-between gap-4">
+                <span class="text-[var(--color-ink-muted)]">{t.common.emailLabel}</span>
+                <a href={`mailto:${SITE.email}`} class="font-semibold text-[var(--color-brand-green)] hover:underline break-all">
+                  {SITE.email}
+                </a>
+              </div>
+            </div>
+            <a href={getLocalizedPath('products', locale)} class="btn-primary w-full mt-2">
+              {t.common.viewAllProducts}
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="py-16 lg:py-20 bg-[var(--color-surface-ivory)] border-y border-[var(--color-border-soft)]">
+    <div class="site-container">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 reveal">
+        <div class="bg-white border border-[var(--color-border-soft)] border-t-4 border-t-[var(--color-brand-green)] rounded-md p-8 lg:p-10">
+          <h2 class="text-xl font-bold text-[var(--color-brand-green)] mb-4">
+            {t.about.missionLabel}
+          </h2>
+          <p class="text-[1.03125rem] text-[var(--color-ink-secondary)] leading-relaxed">
+            {t.about.missionText}
+          </p>
+        </div>
+
+        <div class="bg-white border border-[var(--color-border-soft)] border-t-4 border-t-[var(--color-brand-gold)] rounded-md p-8 lg:p-10">
+          <h2 class="text-xl font-bold text-[var(--color-brand-green)] mb-4">
+            {t.about.visionLabel}
+          </h2>
+          <p class="text-[1.03125rem] text-[var(--color-ink-secondary)] leading-relaxed">
+            {t.about.visionText}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="site-container">
+      <div class="max-w-2xl mb-12 reveal">
+        <p class="eyebrow mb-4">{t.about.valuesEyebrow}</p>
+        <h2 class="text-3xl lg:text-[2.25rem] font-bold text-[var(--color-brand-green)]">
+          {t.about.valuesTitle}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        {t.about.values.map((val, idx) => (
+          <div class="border border-[var(--color-border-soft)] rounded-md p-7 bg-white">
+            <span class="font-[var(--font-display)] text-xs font-bold text-[var(--color-brand-gold-dark)] tabular-nums block mb-3">
+              0{idx + 1}
+            </span>
+            <h3 class="text-lg font-bold text-[var(--color-brand-green)] mb-2">
+              {val.title}
+            </h3>
+            <p class="text-sm sm:text-[0.9375rem] text-[var(--color-ink-secondary)] leading-relaxed">
+              {val.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</BaseLayout>

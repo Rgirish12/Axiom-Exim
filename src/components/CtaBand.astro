@@ -1,0 +1,52 @@
+---
+import { getWhatsAppUrl } from '../data/site';
+import { getLocalizedPath, type Locale } from '../i18n/utils';
+import { TRANSLATIONS } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = TRANSLATIONS[locale];
+const quoteHref = `${getLocalizedPath('contact', locale)}#enquiry-form`;
+---
+
+<section class="relative bg-[var(--color-brand-green)] text-white overflow-hidden">
+  <div
+    aria-hidden="true"
+    class="absolute -right-24 -top-24 w-96 h-96 rounded-full border border-[var(--color-brand-gold)]/20"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute -right-12 -top-12 w-72 h-72 rounded-full border border-white/10"
+  />
+
+  <div class="relative site-container py-16 lg:py-20">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div class="max-w-2xl">
+        <p class="eyebrow eyebrow-light mb-4">{t.home.ctaEyebrow}</p>
+        <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-white mb-4">
+          {t.home.ctaTitle}
+        </h2>
+        <p class="text-white/85 text-[1.0625rem]">
+          {t.home.ctaSubtitle}
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 shrink-0">
+        <a href={quoteHref} class="btn-gold">
+          {t.common.requestQuote}
+        </a>
+        <a
+          href={getWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline-light"
+        >
+          {t.common.whatsappBtn}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

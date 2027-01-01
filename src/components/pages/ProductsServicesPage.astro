@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../ProductCard.astro';
+import MarketsSection from '../MarketsSection.astro';
+import CtaBand from '../CtaBand.astro';
+import { getLocalizedPath, type Locale } from '../../i18n/utils';
+import { TRANSLATIONS } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = TRANSLATIONS[locale];
+const contactPath = getLocalizedPath('contact', locale);
+---
+
+<BaseLayout
+  locale={locale}
+  pageKey="products"
+  title={t.seo.products.title}
+  description={t.seo.products.description}
+>
+  <!-- Page Header -->
+  <section class="bg-[var(--color-surface-ivory)] border-b border-[var(--color-border-soft)] py-16 lg:py-24">
+    <div class="site-container">
+      <div class="max-w-3xl">
+        <p class="eyebrow mb-4">{t.productsPage.eyebrow}</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold text-[var(--color-brand-green)] mb-5">
+          {t.productsPage.title}
+        </h1>
+        <p class="text-lg text-[var(--color-ink-secondary)] leading-relaxed">
+          {t.productsPage.subtitle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Products List -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="site-container">
+      <div class="max-w-2xl mb-12 reveal">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--color-brand-green)] mb-3">
+          {t.productsPage.portfolioTitle}
+        </h2>
+        <p class="text-[1.03125rem] text-[var(--color-ink-secondary)]">
+          {t.productsPage.portfolioSubtitle}
+        </p>
+      </div>
+
+      <div class="space-y-6 reveal">
+        {t.products.map((product, index) => (
+          <ProductCard
+            product={product}
+            locale={locale}
+            ctaLabel={t.common.requestSpecsQuote}
+            buyerLabel={t.productsPage.buyerLabel}
+            variant="detailed"
+            index={index}
+          />
+        ))}
+      </div>
+
+      <!-- Other products & honesty confirmation notice -->
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
+        <div class="bg-[var(--color-brand-green)] text-white rounded-md p-7 lg:p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-white mb-3">
+              {t.common.otherProductsTitle}
+            </h3>
+            <p class="text-sm sm:text-[0.9375rem] text-white/85 leading-relaxed">
+              {t.common.otherProductsDesc}
+            </p>
+          </div>
+          <div class="mt-6">
+            <a href={`${contactPath}?product=other#enquiry-form`} class="btn-gold !py-2.5 !px-5 !text-sm">
+              {t.common.otherProductsCta}
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-[var(--color-surface-sage)] border border-[var(--color-border-soft)] border-l-4 border-l-[var(--color-brand-gold)] rounded-md p-7 lg:p-8 flex flex-col justify-center">
+          <h3 class="text-lg font-bold text-[var(--color-brand-green)] mb-2">
+            {t.common.disclaimerTitle}
+          </h3>
+          <p class="text-sm sm:text-[0.9375rem] text-[var(--color-ink-primary)] leading-relaxed">
+            {t.common.disclaimerText}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Services -->
+  <section id="services" class="py-16 lg:py-24 bg-[var(--color-surface-ivory)] border-t border-[var(--color-border-soft)]">
+    <div class="site-container">
+      <div class="max-w-2xl mb-12 reveal">
+        <p class="eyebrow mb-4">{t.productsPage.servicesEyebrow}</p>
+        <h2 class="text-3xl lg:text-[2.25rem] font-bold text-[var(--color-brand-green)] mb-4">
+          {t.productsPage.servicesTitle}
+        </h2>
+        <p class="text-[1.03125rem] text-[var(--color-ink-secondary)]">
+          {t.productsPage.servicesSubtitle}
+        </p>
+      </div>
+
+      <div class="divide-y divide-[var(--color-border-strong)] border-y border-[var(--color-border-strong)] reveal">
+        {t.services.map((service, idx) => (
+          <div class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
+            <div class="lg:col-span-4 flex items-baseline gap-4">
+              <span class="font-[var(--font-display)] text-sm font-bold text-[var(--color-brand-gold-dark)] tabular-nums">
+                0{idx + 1}
+              </span>
+              <h3 class="text-xl font-bold text-[var(--color-brand-green)]">
+                {service.title}
+              </h3>
+            </div>
+            <div class="lg:col-span-8 space-y-1.5">
+              <p class="text-[1rem] font-semibold text-[var(--color-ink-primary)]">
+                {service.summary}
+              </p>
+              <p class="text-[0.9375rem] text-[var(--color-ink-secondary)] leading-relaxed">
+                {service.detail}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <MarketsSection locale={locale} headingOverride={t.productsPage.marketsTitle} />
+  <CtaBand locale={locale} />
+</BaseLayout>

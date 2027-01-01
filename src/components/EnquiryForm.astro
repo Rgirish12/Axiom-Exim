@@ -1,0 +1,472 @@
+---
+import { SITE } from '../data/site';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = TRANSLATIONS[locale];
+const endpoint = SITE.formEndpoint;
+---
+
+<div
+  id="enquiry-form"
+  class="bg-white border border-[var(--color-border-soft)] rounded-md p-6 sm:p-8 lg:p-10 shadow-[0_12px_40px_-24px_rgba(0,64,24,0.22)]"
+>
+  <div class="mb-7 pb-6 border-b border-[var(--color-border-soft)]">
+    <h2 class="text-2xl font-bold text-[var(--color-brand-green)] mb-2">
+      {t.contact.formTitle}
+    </h2>
+    <p class="text-sm sm:text-[0.9375rem] text-[var(--color-ink-secondary)]">
+      {t.contact.formSubtitle}
+    </p>
+  </div>
+
+  <!-- Error summary banner -->
+  <div
+    id="form-error-summary"
+    role="alert"
+    class="hidden mb-6 p-4 rounded border border-[var(--color-brand-crimson)]/40 bg-[#fdf3f3] text-[var(--color-brand-crimson)] text-sm font-medium"
+  >
+    {t.contact.validation.formErrorSummary}
+  </div>
+
+  <!-- Success state banner -->
+  <div
+    id="form-success-panel"
+    role="status"
+    class="hidden mb-6 p-5 rounded border border-[var(--color-brand-green)]/30 bg-[var(--color-surface-sage)]"
+  >
+    <h3 class="text-lg font-bold text-[var(--color-brand-green)] mb-1">
+      {t.contact.successTitle}
+    </h3>
+    <p class="text-sm text-[var(--color-ink-secondary)]">
+      {t.contact.successBody}
+    </p>
+  </div>
+
+  <!-- Delivery error / pending endpoint fallback with pre-filled WhatsApp + Email actions -->
+  <div
+    id="form-fallback-panel"
+    role="alert"
+    class="hidden mb-6 p-5 rounded border border-[var(--color-brand-gold)] bg-[#fcf7eb]"
+  >
+    <h3 id="form-fallback-title" class="text-base font-bold text-[var(--color-brand-green)] mb-1.5"></h3>
+    <p id="form-fallback-body" class="text-sm text-[var(--color-ink-primary)] mb-4"></p>
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a
+        id="fallback-whatsapp-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary !py-2.5 !px-5 !text-sm"
+      >
+        {t.contact.sendViaWhatsapp}
+      </a>
+      <a
+        id="fallback-email-link"
+        href="#"
+        class="btn-outline-dark !py-2.5 !px-5 !text-sm"
+      >
+        {t.contact.sendViaEmail}
+      </a>
+    </div>
+  </div>
+
+  <form
+    id="axiom-enquiry-form"
+    novalidate
+    data-endpoint={endpoint}
+    data-whatsapp-number={SITE.whatsappNumber}
+    data-email-recipient={SITE.email}
+    data-msg-required={t.contact.validation.required}
+    data-msg-email={t.contact.validation.emailInvalid}
+    data-msg-whatsapp={t.contact.validation.whatsappInvalid}
+    data-msg-submit={t.contact.submitBtn}
+    data-msg-submitting={t.contact.submittingBtn}
+    data-msg-error-title={t.contact.errorTitle}
+    data-msg-error-body={t.contact.errorBody}
+    data-msg-unconf-title={t.contact.unconfiguredTitle}
+    data-msg-unconf-body={t.contact.unconfiguredBody}
+    class="space-y-5"
+  >
+    <!-- Spam protection: honeypot + form load timestamp -->
+    <div class="hidden" aria-hidden="true">
+      <label for="field-website">Leave this field empty</label>
+      <input type="text" id="field-website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" id="field-loaded-at" name="_loaded_at" value="" />
+    <input type="hidden" name="_locale" value={locale} />
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div>
+        <label for="field-name" class="form-label">
+          {t.contact.fields.name} <span class="text-[var(--color-brand-crimson)]">*</span>
+        </label>
+        <input
+          type="text"
+          id="field-name"
+          name="name"
+          required
+          autocomplete="name"
+          placeholder={t.contact.placeholders.name}
+          class="form-input"
+        />
+        <p class="field-error hidden mt-1 text-xs text-[var(--color-brand-crimson)]"></p>
+      </div>
+
+      <div>
+        <label for="field-company" class="form-label">
+          {t.contact.fields.company} <span class="text-[var(--color-brand-crimson)]">*</span>
+        </label>
+        <input
+          type="text"
+          id="field-company"
+          name="company"
+          required
+          autocomplete="organization"
+          placeholder={t.contact.placeholders.company}
+          class="form-input"
+        />
+        <p class="field-error hidden mt-1 text-xs text-[var(--color-brand-crimson)]"></p>
+      </div>
+
+      <div>
+        <label for="field-country" class="form-label">
+          {t.contact.fields.country} <span class="text-[var(--color-brand-crimson)]">*</span>
+        </label>
+        <input
+          type="text"
+          id="field-country"
+          name="country"
+          required
+          autocomplete="country-name"
+          placeholder={t.contact.placeholders.country}
+          class="form-input"
+        />
+        <p class="field-error hidden mt-1 text-xs text-[var(--color-brand-crimson)]"></p>
+      </div>
+
+      <div>
+        <label for="field-email" class="form-label">
+          {t.contact.fields.email} <span class="text-[var(--color-brand-crimson)]">*</span>
+        </label>
+        <input
+          type="email"
+          id="field-email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder={t.contact.placeholders.email}
+          class="form-input"
+        />
+        <p class="field-error hidden mt-1 text-xs text-[var(--color-brand-crimson)]"></p>
+      </div>
+
+      <div>
+        <label for="field-whatsapp" class="form-label">
+          {t.contact.fields.whatsapp} <span class="text-[var(--color-brand-crimson)]">*</span>
+        </label>
+        <input
+          type="tel"
+          id="field-whatsapp"
+          name="whatsapp"
+          required
+          autocomplete="tel"
+          placeholder={t.contact.placeholders.whatsapp}
+          class="form-input"
+        />
+        <p class="field-error hidden mt-1 text-xs text-[var(--color-brand-crimson)]"></p>
+      </div>
+
+      <div>
+        <label for="field-product" class="form-label">
+          {t.contact.fields.product} <span class="text-[var(--color-brand-crimson)]">*</span>
+        </label>
+        <select id="field-product" name="product" required class="form-input">
+          <option value="">{t.contact.placeholders.productSelect}</option>
+          {t.products.map((product) => (
+            <option value={product.slug}>{product.name}</option>
+          ))}
+          <option value="other">{t.contact.productOtherOption}</option>
+        </select>
+        <p class="field-error hidden mt-1 text-xs text-[var(--color-brand-crimson)]"></p>
+      </div>
+
+      <div>
+        <label for="field-quantity" class="form-label">
+          {t.contact.fields.quantity} <span class="text-[var(--color-brand-crimson)]">*</span>
+        </label>
+        <input
+          type="text"
+          id="field-quantity"
+          name="quantity"
+          required
+          placeholder={t.contact.placeholders.quantity}
+          class="form-input"
+        />
+        <p class="field-error hidden mt-1 text-xs text-[var(--color-brand-crimson)]"></p>
+      </div>
+
+      <div>
+        <label for="field-destination" class="form-label">
+          {t.contact.fields.destination} <span class="text-[var(--color-brand-crimson)]">*</span>
+        </label>
+        <input
+          type="text"
+          id="field-destination"
+          name="destination"
+          required
+          placeholder={t.contact.placeholders.destination}
+          class="form-input"
+        />
+        <p class="field-error hidden mt-1 text-xs text-[var(--color-brand-crimson)]"></p>
+      </div>
+    </div>
+
+    <div>
+      <label for="field-specifications" class="form-label">
+        {t.contact.fields.specifications}{' '}
+        <span class="text-xs font-normal text-[var(--color-ink-muted)]">{t.contact.optionalTag}</span>
+      </label>
+      <input
+        type="text"
+        id="field-specifications"
+        name="specifications"
+        placeholder={t.contact.placeholders.specifications}
+        class="form-input"
+      />
+    </div>
+
+    <div>
+      <label for="field-message" class="form-label">
+        {t.contact.fields.message}{' '}
+        <span class="text-xs font-normal text-[var(--color-ink-muted)]">{t.contact.optionalTag}</span>
+      </label>
+      <textarea
+        id="field-message"
+        name="message"
+        rows="4"
+        placeholder={t.contact.placeholders.message}
+        class="form-input resize-y"
+      ></textarea>
+    </div>
+
+    <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <button id="enquiry-submit-btn" type="submit" class="btn-primary sm:min-w-[210px]">
+        {t.contact.submitBtn}
+      </button>
+      <p class="text-xs text-[var(--color-ink-muted)] max-w-sm leading-relaxed">
+        {t.contact.privacyNote}
+      </p>
+    </div>
+  </form>
+</div>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('axiom-enquiry-form');
+    if (!form) return;
+
+    const loadedAtInput = document.getElementById('field-loaded-at');
+    if (loadedAtInput) loadedAtInput.value = String(Date.now());
+
+    // Auto-select product when linked from a product card (?product=slug)
+    const params = new URLSearchParams(window.location.search);
+    const productParam = params.get('product');
+    const productSelect = document.getElementById('field-product');
+    if (productParam && productSelect) {
+      const hasOption = Array.from(productSelect.options).some((opt) => opt.value === productParam);
+      if (hasOption) productSelect.value = productParam;
+    }
+
+    const submitBtn = document.getElementById('enquiry-submit-btn');
+    const errorSummary = document.getElementById('form-error-summary');
+    const successPanel = document.getElementById('form-success-panel');
+    const fallbackPanel = document.getElementById('form-fallback-panel');
+    const fallbackTitle = document.getElementById('form-fallback-title');
+    const fallbackBody = document.getElementById('form-fallback-body');
+    const fallbackWa = document.getElementById('fallback-whatsapp-link');
+    const fallbackEmail = document.getElementById('fallback-email-link');
+
+    const msgRequired = form.dataset.msgRequired || 'Required';
+    const msgEmail = form.dataset.msgEmail || 'Invalid email';
+    const msgWhatsapp = form.dataset.msgWhatsapp || 'Invalid number';
+    const msgSubmit = form.dataset.msgSubmit || 'Submit Enquiry';
+    const msgSubmitting = form.dataset.msgSubmitting || 'Sending…';
+    const endpoint = (form.dataset.endpoint || '').trim();
+    const waNumber = form.dataset.whatsappNumber || '918149936359';
+    const recipient = form.dataset.emailRecipient || 'axiomexim18@gmail.com';
+
+    const setFieldError = (input, message) => {
+      const errorEl = input.parentElement?.querySelector('.field-error');
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        }
+      } else {
+        input.removeAttribute('aria-invalid');
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+        }
+      }
+    };
+
+    const validateForm = () => {
+      let valid = true;
+      const requiredIds = [
+        'field-name',
+        'field-company',
+        'field-country',
+        'field-email',
+        'field-whatsapp',
+        'field-product',
+        'field-quantity',
+        'field-destination',
+      ];
+      requiredIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const val = el.value.trim();
+        if (!val) {
+          setFieldError(el, msgRequired);
+          valid = false;
+        } else if (id === 'field-email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          setFieldError(el, msgEmail);
+          valid = false;
+        } else if (id === 'field-whatsapp' && val.replace(/\D/g, '').length < 7) {
+          setFieldError(el, msgWhatsapp);
+          valid = false;
+        } else {
+          setFieldError(el, '');
+        }
+      });
+      return valid;
+    };
+
+    form.querySelectorAll('input, select, textarea').forEach((field) => {
+      field.addEventListener('input', () => setFieldError(field, ''));
+      field.addEventListener('change', () => setFieldError(field, ''));
+    });
+
+    const buildSummaryText = (data) => {
+      const productText = productSelect?.selectedOptions?.[0]?.text || data.product;
+      return [
+        'Hello Axiom Exim, I would like to request a quotation.',
+        `Name: ${data.name}`,
+        `Company: ${data.company}`,
+        `Country: ${data.country}`,
+        `Email: ${data.email}`,
+        `WhatsApp: ${data.whatsapp}`,
+        `Product: ${productText}`,
+        `Quantity: ${data.quantity}`,
+        `Destination: ${data.destination}`,
+        data.specifications ? `Specs/Packaging: ${data.specifications}` : '',
+        data.message ? `Message: ${data.message}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+    };
+
+    const showFallback = (title, body, data) => {
+      const summary = buildSummaryText(data);
+      if (fallbackTitle) fallbackTitle.textContent = title;
+      if (fallbackBody) fallbackBody.textContent = body;
+      if (fallbackWa) {
+        fallbackWa.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(summary)}`;
+      }
+      if (fallbackEmail) {
+        const subject = `B2B Export Enquiry — ${data.company || data.name}`;
+        fallbackEmail.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+      }
+      fallbackPanel?.classList.remove('hidden');
+      fallbackPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorSummary?.classList.add('hidden');
+      successPanel?.classList.add('hidden');
+      fallbackPanel?.classList.add('hidden');
+
+      // Honeypot check
+      const honeypot = document.getElementById('field-website');
+      if (honeypot && honeypot.value.trim() !== '') {
+        return;
+      }
+
+      // Minimum human interaction timing check (1.5s)
+      const loadedAt = Number(loadedAtInput?.value || 0);
+      if (loadedAt > 0 && Date.now() - loadedAt < 1500) {
+        return;
+      }
+
+      if (!validateForm()) {
+        errorSummary?.classList.remove('hidden');
+        errorSummary?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      const productLabel = productSelect?.selectedOptions?.[0]?.text || data.product;
+      data.product_label = productLabel;
+
+      if (!endpoint) {
+        showFallback(
+          form.dataset.msgUnconfTitle || 'Endpoint pending',
+          form.dataset.msgUnconfBody || '',
+          data
+        );
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = msgSubmitting;
+      }
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(data),
+        });
+
+        const payload = await response.json().catch(() => ({}));
+        if (response.ok && payload.success !== false) {
+          form.reset();
+          if (loadedAtInput) loadedAtInput.value = String(Date.now());
+          successPanel?.classList.remove('hidden');
+          successPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          showFallback(
+            form.dataset.msgErrorTitle || 'Submission error',
+            form.dataset.msgErrorBody || '',
+            data
+          );
+        }
+      } catch (_err) {
+        showFallback(
+          form.dataset.msgErrorTitle || 'Submission error',
+          form.dataset.msgErrorBody || '',
+          data
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = msgSubmit;
+        }
+      }
+    });
+  })();
+</script>

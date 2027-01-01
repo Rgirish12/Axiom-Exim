@@ -1,0 +1,146 @@
+---
+import { SITE } from '../data/site';
+import { getAlternateLocale, getLocalizedPath, type Locale, type PageKey } from '../i18n/utils';
+import { TRANSLATIONS } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  title: string;
+  description: string;
+}
+
+const { locale, pageKey, title, description } = Astro.props;
+const t = TRANSLATIONS[locale];
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const enPath = getLocalizedPath(pageKey, 'en');
+const mrPath = getLocalizedPath(pageKey, 'mr');
+const currentPath = getLocalizedPath(pageKey, locale);
+const canonicalUrl = siteOrigin ? `${siteOrigin}${currentPath}` : undefined;
+const enUrl = siteOrigin ? `${siteOrigin}${enPath}` : undefined;
+const mrUrl = siteOrigin ? `${siteOrigin}${mrPath}` : undefined;
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  legalName: SITE.legalName,
+  description: t.seo.home.description,
+  email: SITE.email,
+  telephone: SITE.phoneDisplay,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: 'Jalgaon',
+    addressRegion: SITE.address.state,
+    addressCountry: 'IN',
+  },
+  ...(siteOrigin ? { url: siteOrigin } : {}),
+};
+
+const webSiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  inLanguage: locale,
+  ...(siteOrigin ? { url: siteOrigin } : {}),
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t.nav.home,
+      ...(siteOrigin ? { item: `${siteOrigin}${getLocalizedPath('home', locale)}` } : {}),
+    },
+    ...(pageKey !== 'home'
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name:
+              pageKey === 'about'
+                ? t.nav.about
+                : pageKey === 'products'
+                  ? t.nav.products
+                  : t.nav.contact,
+            ...(canonicalUrl ? { item: canonicalUrl } : {}),
+          },
+        ]
+      : []),
+  ],
+};
+
+const productsJsonLd =
+  pageKey === 'products'
+    ? t.products.map((product) => ({
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        category: product.category,
+        description: product.detailDesc,
+        brand: {
+          '@type': 'Brand',
+          name: SITE.name,
+        },
+      }))
+    : [];
+
+const contactJsonLd =
+  pageKey === 'contact'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: title,
+        description,
+        inLanguage: locale,
+        mainEntity: organizationJsonLd,
+      }
+    : null;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#004018" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+{enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+{mrUrl && <link rel="alternate" hreflang="mr" href={mrUrl} />}
+{enUrl && <link rel="alternate" hreflang="x-default" href={enUrl} />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={locale === 'mr' ? 'mr_IN' : 'en_US'} />
+<meta property="og:locale:alternate" content={getAlternateLocale(locale) === 'mr' ? 'mr_IN' : 'en_US'} />
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital@1&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
+<script type="application/ld+json" set:html={JSON.stringify(webSiteJsonLd)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+{contactJsonLd && (
+  <script type="application/ld+json" set:html={JSON.stringify(contactJsonLd)} />
+)}
+{productsJsonLd.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnquiryForm from '../EnquiryForm.astro';
+import { SITE, getWhatsAppUrl } from '../../data/site';
+import { TRANSLATIONS } from '../../i18n/translations';
+import type { Locale } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = TRANSLATIONS[locale];
+const whatsappUrl = getWhatsAppUrl();
+---
+
+<BaseLayout
+  locale={locale}
+  pageKey="contact"
+  title={t.seo.contact.title}
+  description={t.seo.contact.description}
+>
+  <section class="bg-[var(--color-surface-ivory)] border-b border-[var(--color-border-soft)] py-16 lg:py-20">
+    <div class="site-container">
+      <div class="max-w-3xl">
+        <p class="eyebrow mb-4">{t.contact.eyebrow}</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold text-[var(--color-brand-green)] mb-4">
+          {t.contact.title}
+        </h1>
+        <p class="text-lg text-[var(--color-ink-secondary)] leading-relaxed">
+          {t.contact.subtitle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Direct Contact Column -->
+        <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+          <div>
+            <h2 class="text-xl font-bold text-[var(--color-brand-green)] mb-2">
+              {t.contact.directTitle}
+            </h2>
+            <p class="text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+              {t.contact.directSubtitle}
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-5 rounded-md border border-[var(--color-border-soft)] bg-[var(--color-surface-ivory)]">
+              <span class="block text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-brand-gold-dark)] mb-1">
+                {t.common.phoneLabel}
+              </span>
+              <a
+                href={SITE.phoneHref}
+                class="text-lg font-bold text-[var(--color-brand-green)] hover:underline"
+              >
+                {SITE.phoneDisplay}
+              </a>
+            </div>
+
+            <div class="p-5 rounded-md border border-[var(--color-border-soft)] bg-[var(--color-surface-ivory)]">
+              <span class="block text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-brand-gold-dark)] mb-1">
+                {t.common.emailLabel}
+              </span>
+              <a
+                href={`mailto:${SITE.email}`}
+                class="text-base font-bold text-[var(--color-brand-green)] hover:underline break-all"
+              >
+                {SITE.email}
+              </a>
+            </div>
+
+            <div class="p-5 rounded-md border border-[var(--color-border-soft)] bg-[var(--color-surface-ivory)]">
+              <span class="block text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-brand-gold-dark)] mb-1">
+                {t.common.addressLabel}
+              </span>
+              <p class="text-sm font-medium text-[var(--color-ink-primary)] leading-relaxed">
+                {SITE.address.full}
+              </p>
+            </div>
+          </div>
+
+          <!-- WhatsApp Desk Card -->
+          <div class="p-6 rounded-md bg-[var(--color-brand-green)] text-white space-y-4">
+            <h3 class="text-lg font-bold text-white">
+              {t.contact.whatsappCardTitle}
+            </h3>
+            <p class="text-sm text-white/85 leading-relaxed">
+              {t.contact.whatsappCardDesc}
+            </p>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold w-full !py-2.5 !text-sm"
+            >
+              {t.common.whatsappBtn}
+            </a>
+          </div>
+        </div>
+
+        <!-- Enquiry Form Column -->
+        <div class="lg:col-span-8">
+          <EnquiryForm locale={locale} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
