@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../data/site';
+import logoImg from '../assets/brand/axiom-exim-logo.jpg';
 import { getAlternateLocale, getLocalizedPath, type Locale, type PageKey } from '../i18n/utils';
 import { TRANSLATIONS } from '../i18n/translations';
 
@@ -19,6 +20,7 @@ const currentPath = getLocalizedPath(pageKey, locale);
 const canonicalUrl = siteOrigin ? `${siteOrigin}${currentPath}` : undefined;
 const enUrl = siteOrigin ? `${siteOrigin}${enPath}` : undefined;
 const mrUrl = siteOrigin ? `${siteOrigin}${mrPath}` : undefined;
+const absoluteLogoUrl = siteOrigin ? `${siteOrigin}${logoImg.src}` : logoImg.src;
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
@@ -28,6 +30,8 @@ const organizationJsonLd = {
   description: t.seo.home.description,
   email: SITE.email,
   telephone: SITE.phoneDisplay,
+  logo: absoluteLogoUrl,
+  image: absoluteLogoUrl,
   address: {
     '@type': 'PostalAddress',
     streetAddress: SITE.address.street,
@@ -122,11 +126,14 @@ const contactJsonLd =
 <meta property="og:description" content={description} />
 <meta property="og:locale" content={locale === 'mr' ? 'mr_IN' : 'en_US'} />
 <meta property="og:locale:alternate" content={getAlternateLocale(locale) === 'mr' ? 'mr_IN' : 'en_US'} />
+<meta property="og:image" content={absoluteLogoUrl} />
+<meta property="og:image:alt" content="Axiom Exim — Import Export Global Trade" />
 {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteLogoUrl} />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
