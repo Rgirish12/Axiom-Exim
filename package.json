@@ -1,0 +1,33 @@
+{
+  "name": "axiom-exim",
+  "version": "1.0.0",
+  "description": "International B2B website for Axiom Exim - Delivering Quality Across Borders",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rgirish12/Axiom-Exim.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/Rgirish12/Axiom-Exim/issues"
+  },
+  "homepage": "https://github.com/Rgirish12/Axiom-Exim#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.8",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}
